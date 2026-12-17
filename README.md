@@ -1,21 +1,59 @@
-# MCP Calculator & RAG Knowledge Assistant
+# MCP Smart Tool Assistant 🚀
 
-A beginner-friendly **Model Context Protocol (MCP)** mini project built using Python, FastMCP, and ChromaDB. This project provides calculator tools and Retrieval-Augmented Generation (RAG) based knowledge retrieval through Claude Desktop.
+An AI-powered tool integration project built using **Python, Model Context Protocol (MCP), FastMCP, and ChromaDB**.
 
-## 🚀 Project Overview
+This project provides 18 custom MCP tools that allow Claude Desktop to perform mathematical calculations, text processing, knowledge retrieval, date and time operations, and unit conversions.
 
-This project creates an MCP server that allows Claude Desktop to access custom Python tools.
+## 🎯 Project Overview
 
-It includes three mathematical operations and one knowledge retrieval tool using ChromaDB.
+The MCP Smart Tool Assistant connects Claude Desktop with custom Python functions through the Model Context Protocol.
 
-## ✨ Features
+It combines multiple tools into a single MCP server, making it easier to perform different tasks using natural language prompts.
 
-| Tool | Description |
+## ✨ Features – 18 MCP Tools
+
+### 1. Calculator Tools (6)
+
+| Tool Name | Description |
 |---|---|
 | `add(a, b)` | Adds two numbers |
 | `multiply(a, b)` | Multiplies two numbers |
-| `subtract(a, b)` | Subtracts one number from another |
-| `rag_search(question)` | Retrieves relevant information from ChromaDB |
+| `subtract(a, b)` | Subtracts two numbers |
+| `divide(a, b)` | Divides two numbers |
+| `power(a, b)` | Calculates power |
+| `square_root(number)` | Calculates square root |
+
+### 2. Text Processing Tools (4)
+
+| Tool Name | Description |
+|---|---|
+| `word_count(text)` | Counts words |
+| `character_count(text)` | Counts characters |
+| `uppercase(text)` | Converts text to uppercase |
+| `reverse_text(text)` | Reverses text |
+
+### 3. RAG Knowledge Retrieval Tools (3)
+
+| Tool Name | Description |
+|---|---|
+| `add_document(text)` | Adds documents to ChromaDB |
+| `rag_search(question)` | Retrieves relevant information |
+| `get_document_count()` | Counts stored documents |
+
+### 4. Date and Time Tools (2)
+
+| Tool Name | Description |
+|---|---|
+| `get_current_date()` | Returns the current date |
+| `get_current_time()` | Returns the current time |
+
+### 5. Unit Converter Tools (3)
+
+| Tool Name | Description |
+|---|---|
+| `km_to_miles(km)` | Converts kilometres to miles |
+| `celsius_to_fahrenheit(celsius)` | Converts Celsius to Fahrenheit |
+| `kg_to_grams(kg)` | Converts kilograms to grams |
 
 ## 🛠️ Technologies Used
 
@@ -29,40 +67,46 @@ It includes three mathematical operations and one knowledge retrieval tool using
 ## 📁 Project Structure
 
 ```text
-MCP/
+MCP-Smart-Tool-Assistant/
 │
 ├── server.py
 ├── chroma_db/
+│   └── Vector database files
+│
 └── README.md
 ```
 
-**Note:** The `chroma_db` folder stores the persistent vector database and may be created automatically when the server runs.
+**Note:** The `chroma_db` directory is automatically created when the server runs. It stores the persistent knowledge base.
 
 ## ⚙️ Installation and Setup
 
-### Step 1: Install Python Dependencies
+### Step 1: Clone the Repository
 
-Open the terminal and run:
+```bash
+git clone https://github.com/MahaSruthy/MCP-Smart-Tool-Assistant.git
+```
+
+### Step 2: Navigate to the Project Folder
+
+```bash
+cd MCP-Smart-Tool-Assistant
+```
+
+### Step 3: Install Dependencies
 
 ```bash
 python -m pip install mcp chromadb sentence-transformers
 ```
 
-### Step 2: Run the MCP Server
-
-Navigate to your project folder:
-
-```bash
-cd /d "D:\AI training\mcp"
-```
-
-Run the server:
+### Step 4: Run the MCP Server
 
 ```bash
 python server.py
 ```
 
-### Step 3: Configure Claude Desktop
+The Sentence Transformer model will load during the first run. An internet connection may be required to download it initially.
+
+## 🔌 Claude Desktop Integration
 
 Open the Claude Desktop configuration file:
 
@@ -70,12 +114,12 @@ Open the Claude Desktop configuration file:
 %APPDATA%\Claude\claude_desktop_config.json
 ```
 
-Add the following configuration under `mcpServers`:
+Add the following configuration inside `mcpServers`:
 
 ```json
 {
   "mcpServers": {
-    "CalculatorMCP": {
+    "MCPSmartToolAssistant": {
       "command": "C:\\Users\\knmah\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
       "args": [
         "D:\\AI training\\mcp\\server.py"
@@ -85,56 +129,67 @@ Add the following configuration under `mcpServers`:
 }
 ```
 
-**Important:** Update the Python executable path if Python is installed in a different location.
+**Important:** Update the Python executable and server paths according to your system.
 
-### Step 4: Restart Claude Desktop
+Save the file and completely restart Claude Desktop.
 
-1. Completely close Claude Desktop.
-2. Open Claude Desktop again.
-3. Check whether the CalculatorMCP server is connected.
-4. Start asking Claude to use the available tools.
-
-## 💡 Example Prompts
+## 💬 Example Prompts
 
 Try these prompts in Claude Desktop:
 
-**Calculator Tools**
+**Calculator**
+- Add 125 and 75.
+- Multiply 25 and 8.
+- Divide 144 by 12.
+- Calculate 5 raised to the power of 3.
 
-- Add 25 and 15.
-- Multiply 10 and 5.
-- Subtract 20 from 50.
+**Text Processing**
+- Count the words in a sentence.
+- Convert a sentence into uppercase.
+- Reverse a given text.
 
-**RAG Tool**
-
+**RAG**
+- Add a new document about Machine Learning.
 - Search the knowledge base for information about Python.
-- Find relevant information about machine learning.
-- Retrieve information about the documents stored in the knowledge base.
+- Find the total number of stored documents.
+
+**Date and Time**
+- What is today's date?
+- What is the current time?
+
+**Unit Conversion**
+- Convert 100 kilometres into miles.
+- Convert 37 Celsius into Fahrenheit.
+- Convert 2.5 kilograms into grams.
 
 ## 🧠 How It Works
 
 1. Claude Desktop connects to the MCP server.
-2. The MCP server exposes Python functions as tools.
-3. Claude can select the appropriate tool based on the user's request.
-4. Calculator tools perform mathematical operations.
-5. The RAG tool converts the question into an embedding and searches ChromaDB for relevant information.
-6. The retrieved information is returned to Claude.
+2. FastMCP exposes Python functions as MCP tools.
+3. Claude selects the appropriate tool based on the user's request.
+4. The Python function executes the requested operation.
+5. For RAG, Sentence Transformers generates embeddings.
+6. ChromaDB stores documents and retrieves relevant information through semantic search.
+7. The tool result is returned to Claude Desktop.
 
-## 🎯 Learning Outcomes
+## 📚 Key Learning Outcomes
 
-- Understanding Model Context Protocol (MCP).
+- Understanding Model Context Protocol.
 - Creating MCP servers using FastMCP.
-- Connecting custom tools with Claude Desktop.
-- Implementing mathematical operations as MCP tools.
-- Understanding vector databases and embeddings.
-- Performing semantic search using ChromaDB.
+- Integrating Python tools with Claude Desktop.
+- Implementing semantic search with ChromaDB.
+- Understanding embeddings and vector databases.
+- Building reusable tool functions.
+- Organizing multiple tools in a single MCP server.
 
 ## 🔮 Future Enhancements
 
-- Add division and power operations.
-- Add document upload functionality.
-- Add more RAG search capabilities.
-- Integrate an LLM for answer generation.
-- Add text processing and unit conversion tools.
+- Integrate Ollama for local LLM-based answer generation.
+- Support PDF document uploads.
+- Add more advanced RAG capabilities.
+- Implement additional AI-powered tools.
+- Build a web-based user interface.
+- Add document deletion and update functionality.
 
 ## 👩‍💻 Author
 
@@ -142,6 +197,10 @@ Try these prompts in Claude Desktop:
 
 Computer Science and Engineering Student
 
+GitHub: [MahaSruthy](https://github.com/MahaSruthy)
+
 ---
 
-⭐ If you find this project useful, consider giving it a star!
+⭐ If you find this project useful, consider giving the repository a star!
+
+#MCP #Python #FastMCP #ChromaDB #RAG #ClaudeDesktop #GenerativeAI
